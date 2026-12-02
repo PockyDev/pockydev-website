@@ -1,9 +1,8 @@
 ---
-// Home page tile of an app that isn't on Google Play yet: Pino's head instead of the app icon,
+// Home page tile of an app that isn't on Google Play yet: the app icon,
 // a "coming soon" badge and only a link to the landing page (no store button, no chips).
 // Sits in its own row below the apps grid, so the real app cards keep their width.
 import { getTeaser } from '../data/teasers';
-import { pinoHeadSvg } from '../data/pino';
 import { type Lang, route, ui } from '../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,9 +11,7 @@ const page = route('app:putzpfote', lang);
 ---
 <article class="card soon">
   <div class="card-head">
-    <svg class="icon" viewBox="22 -4 156 156" width="72" height="72" aria-hidden="true" focusable="false">
-      <Fragment set:html={pinoHeadSvg('pp-tile-clip')} />
-    </svg>
+    <img src={app.icon} alt="" width="72" height="72" loading="lazy" />
     <div>
       <h3><a href={page}>{app.name}</a></h3>
       <p class="tagline">{app.tagline}</p>
@@ -32,7 +29,6 @@ const page = route('app:putzpfote', lang);
 <style>
   /* Putzpfote's corgi orange on top, as the real apps show their accent colour */
   .soon { margin-top: 20px; border-top: 4px solid #e8a54b; }
-  .icon { background: #fbe7cf; padding: 6px; }
   .body { display: flex; flex-direction: column; gap: 12px; }
   .badge {
     align-self: flex-start;

@@ -111,8 +111,3 @@ export const pinoBrushingSvg = (clipId: string) => {
     `</g>`
   );
 };
-
-/** Pino's smiling head only, as the app icon's stand-in on the home page tile. */
-export const pinoHeadSvg = (clipId: string) =>
-  `<g fill="${C.line}" stroke="${C.line}" stroke-width="6.5" stroke-linejoin="round">${ears(none)}<path d="${HEAD}"/></g>` +
-  ears(fill) + face(clipId, 'smile', false);
