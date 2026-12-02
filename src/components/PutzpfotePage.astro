@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const app = getTeaser('putzpfote', lang);
 const text = {
   de: {
-    title: 'Putzpfote – Zahnputz-Timer für Kinder',
+    title: 'Putzpfote – Zahnputz-Timer',
     description: 'Putzpfote ist ein Zahnputz-Timer für Kinder von etwa 2 bis 8: Der Corgi Pino putzt mit, Eltern stellen alles ein. Ohne Werbung, offline. Bald für Android.',
     intro: 'Kleine Kinder können noch keine Uhr lesen, und zwei Minuten fühlen sich für sie lang an. In Putzpfote putzt der Corgi Pino einfach mit, und dein Kind sieht auch ohne Zahlen, wie lange es noch dauert. Wie lange geputzt wird und was dein Kind auswählen darf, legst du im Elternbereich fest.',
     featuresHeading: 'Was Putzpfote kann',
@@ -41,7 +41,7 @@ const text = {
     note: 'Putzpfote ist noch in Entwicklung. Funktionen und Aussehen können sich bis zum Start noch ändern. Die Bilder zeigen den Stand vom November 2026.',
   },
   en: {
-    title: 'BrushPaw – Toothbrush Timer for Kids',
+    title: 'BrushPaw – Toothbrush Timer',
     description: 'BrushPaw is a toothbrush timer for kids aged about 2 to 8: Pino the corgi brushes along, parents set everything up. No ads, offline. Coming soon to Android.',
     intro: "Little children can't read a clock yet, and two minutes can feel like a long time. In BrushPaw, Pino the corgi simply brushes along, so your child can see how much time is left without reading numbers. You decide in the parent area how long brushing takes and what your child can choose.",
     featuresHeading: 'What BrushPaw does',
@@ -74,6 +74,7 @@ const text = {
     <section class="hero">
       <div class="container intro">
         <div>
+          <img class="app-icon" src={app.icon} alt="" width="112" height="112" />
           <span class="badge">{app.badge}</span>
           <h1>{app.name}</h1>
           <p class="lead">{app.tagline}</p>
@@ -123,6 +124,7 @@ const text = {
   h1 { margin: 12px 0 0.15em; }
   .lead { font-size: 1.25rem; font-weight: 600; color: var(--muted); margin: 0 0 12px; }
   .text { margin: 0; max-width: 560px; }
+  .app-icon { border-radius: 26px; box-shadow: 0 10px 30px rgb(30 27 75 / 0.18); margin-bottom: 16px; }
   .badge {
     display: inline-block;
     font-size: 0.85rem; font-weight: 600; line-height: 1.4;

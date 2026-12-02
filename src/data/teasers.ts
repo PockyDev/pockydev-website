@@ -1,3 +1,4 @@
+import { url } from './url';
 import type { Lang } from './i18n';
 
 // Apps that are announced but not on Google Play yet. They get a tile on the home page and a
@@ -5,7 +6,9 @@ import type { Lang } from './i18n';
 // the teaser phase. On release the app moves to apps.ts, and its teaser goes away.
 export interface Teaser {
   slug: 'putzpfote';
+  // Store title of the app (playstore/text/v1_0/<lang>/title.txt in the app repository)
   name: string;
+  icon: string;
   tagline: string;
   teaser: string;
   badge: string;
@@ -15,7 +18,8 @@ const teasersByLang: Record<Lang, Teaser[]> = {
   de: [
     {
       slug: 'putzpfote',
-      name: 'Putzpfote',
+      name: 'Putzpfote – Zahnputz-Timer',
+      icon: url('/images/apps/putzpfote.png'),
       tagline: 'Pino putzt mit',
       teaser: 'Ein Zahnputz-Timer für Kinder von etwa 2 bis 8: Der Corgi Pino putzt mit, du legst Putzzeit und Auswahl fest. Ohne Werbung, und er funktioniert ohne Internet.',
       badge: 'Bald für Android',
@@ -24,7 +28,8 @@ const teasersByLang: Record<Lang, Teaser[]> = {
   en: [
     {
       slug: 'putzpfote',
-      name: 'BrushPaw',
+      name: 'BrushPaw – Toothbrush Timer',
+      icon: url('/images/apps/putzpfote.png'),
       tagline: 'Pino brushes along',
       teaser: 'A toothbrush timer for children aged about 2 to 8: Pino the corgi brushes along, and you choose the brushing time and what your child can pick. No ads, works offline.',
       badge: 'Coming soon to Android',
