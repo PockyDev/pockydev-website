@@ -12,7 +12,7 @@ Tim Pockczerwinski, Heilsauring 73A, 23858 Reinfeld, Germany, e-mail: pocky_dev@
 
 ## Who the app is for
 
-BrushPaw is made for children aged 2 to 6. Parents set it up in the parent area, which is protected by a parent check. The app never asks children for any data.
+BrushPaw is made for children aged 2 to 8. Parents set it up in the parent area, which is protected by the parent gate. The app never asks children for any data.
 
 ## Data on your device
 
@@ -21,7 +21,7 @@ The app stores on your device:
 - a child's name (optional), their sign (picture and colour), their brushing time and the allowed displays,
 - the state of the daily tips,
 - brushing progress: morning and evening per day for the 14-day view, the total and the earned costumes,
-- app settings, the type of parent check and, if you set a PIN, the PIN only as a check value (salted hash), never in plain text.
+- app settings, the type of parent gate and, if you set a PIN, the PIN only as a check value (salted hash), never in plain text.
 
 The app does not transmit this data. When you delete a child, the app also deletes all of their entries. When you uninstall the app or clear its data in Android, everything is gone. The storage is technically necessary to run the app (section 25 (2) no. 2 TDDDG).
 
@@ -47,7 +47,7 @@ When you download or update the app, Google Play processes data under its own ru
 
 ## Your rights
 
-You have the right to access, rectification, erasure, restriction of processing, data portability and to object (Art. 15–21 GDPR). You can withdraw consent at any time with effect for the future. You can also lodge a complaint with a data protection supervisory authority, for example the Independent Centre for Privacy Protection Schleswig-Holstein (ULD). Since I receive no data from the app, this practically only concerns e-mails to me.
+You have the right to access, rectification, erasure, restriction of processing and to object (Art. 15–18 and 21 GDPR). You can object at any time to my processing of your e-mail to answer feedback (Art. 6(1)(f) GDPR). You can also lodge a complaint with a data protection supervisory authority, for example the Independent Centre for Privacy Protection Schleswig-Holstein (ULD). Since I receive no data from the app, this practically only concerns e-mails to me.
 
 ## Changes
 
