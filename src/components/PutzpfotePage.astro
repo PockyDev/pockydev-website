@@ -110,7 +110,7 @@ const text = {
       <div class="prose">
         <h2>{text.trustHeading}</h2>
         {text.trust.map((p) => <p>{p}</p>)}
-        <p>{ui[lang].appPrivacyText(app.name)} <a href={route('privacy:putzpfote', lang)}>{ui[lang].appPrivacyLink}</a>.</p>
+        <p>{ui[lang].appPrivacyText(app.shortName)} <a href={route('privacy:putzpfote', lang)}>{ui[lang].appPrivacyLink}</a>.</p>
         <p class="note">{text.note}</p>
       </div>
     </section>
