@@ -2,7 +2,7 @@ import { url } from './url';
 import type { Lang } from './i18n';
 
 export interface App {
-  slug: 'kfz-kennzeichen-finder' | 'phonea';
+  slug: 'putzpfote' | 'kfz-kennzeichen-finder' | 'phonea';
   name: string;
   packageName: string;
   icon: string;
@@ -11,7 +11,12 @@ export interface App {
   facts: string[];
   screenshots: { src: string; alt: string }[];
   // App with its own look on the website (colours and fonts of the app, see src/styles/<theme>.css)
-  theme?: 'phonea';
+  theme?: 'phonea' | 'putzpfote';
+  // Name alone, for running text (the store title is longer)
+  shortName?: string;
+  // Shows a "New" badge on the card and the app page for builds before this date (UTC, exclusive).
+  // deploy.yml rebuilds the site on that day, so the badge goes without a push.
+  newUntil?: string;
   // Share image of the app page; without it the page uses the PockyDev image
   ogImage?: string;
   // Promo video on YouTube, loaded only after a click (see VideoPlayer);
@@ -38,8 +43,32 @@ export const sharedPlayStoreUrl = (app: App, lang: Lang) => {
   return `https://play.google.com/store/apps/details?id=${app.packageName}&hl=${lang}&referrer=${encodeURIComponent(referrer)}`;
 };
 
+export const isNew = (app: App) => !!app.newUntil && new Date() < new Date(`${app.newUntil}T00:00:00Z`);
+
 const appsByLang: Record<Lang, App[]> = {
   de: [
+    {
+      slug: 'putzpfote',
+      name: 'Putzpfote – Zahnputz-Timer',
+      shortName: 'Putzpfote',
+      packageName: 'de.pockydev.toothbrushtimer',
+      icon: url('/images/apps/putzpfote.png'),
+      tagline: 'Pino putzt mit',
+      teaser: 'Ein Zahnputz-Timer für Kinder von 2 bis 8 Jahren: Der Corgi Pino putzt mit, du legst Putzzeit und Auswahl fest. Ohne Werbung, und er funktioniert ohne Internet.',
+      facts: ['2 bis 8 Jahre', 'ohne Werbung', 'offline', 'mehrere Kinder'],
+      screenshots: [
+        { src: url('/images/screens/putzpfote-1.webp'), alt: 'Ein Corgi putzt auf dem Bildschirm Zähne, oben rechts eine kleine Uhr mit 1:12 und unten der Pause-Knopf' },
+        { src: url('/images/screens/putzpfote-2.webp'), alt: 'Auswahl vor dem Putzen: ein Pfotenkreis in der Mitte, oben die Auswahl aus Uhr, Pfotenkreis, Sanduhr und Pino, unten der Weiter-Knopf' },
+        { src: url('/images/screens/putzpfote-3.webp'), alt: 'Der Corgi jubelt mit einer blauen Mütze, dazu die Meldung, dass das Kind zehnmal geputzt hat' },
+        { src: url('/images/screens/putzpfote-4.webp'), alt: 'Kleiderschrank mit dem Corgi und Kacheln für verdiente Kostüme, die nächsten zwei als Umrisse' },
+        { src: url('/images/screens/putzpfote-5.webp'), alt: 'Der Corgi zeigt auf eine Sprechblase mit dem Tipp des Tages und zwei Bildern, darunter der Startknopf' },
+        { src: url('/images/screens/putzpfote-6.webp'), alt: 'Elternbereich mit der Liste der Kinder Mia und Ben, jedes mit eigenem Zeichen und eigener Putzzeit' },
+        { src: url('/images/screens/putzpfote-7.webp'), alt: 'Fortschritt von Mia für die letzten 14 Tage mit Punkten für Morgen und Abend und dem nächsten Kostüm' },
+      ],
+      theme: 'putzpfote',
+      newUntil: '2027-02-01',
+      ogImage: url('/images/og-putzpfote.jpg'),
+    },
     {
       slug: 'kfz-kennzeichen-finder',
       name: 'Kfz Kennzeichen Finder',
@@ -83,6 +112,28 @@ const appsByLang: Record<Lang, App[]> = {
     },
   ],
   en: [
+    {
+      slug: 'putzpfote',
+      name: 'BrushPaw – Toothbrush Timer',
+      shortName: 'BrushPaw',
+      packageName: 'de.pockydev.toothbrushtimer',
+      icon: url('/images/apps/putzpfote.png'),
+      tagline: 'Pino brushes along',
+      teaser: 'A toothbrush timer for children aged 2 to 8: Pino the corgi brushes along, and you choose the brushing time and what your child can pick. No ads, works offline.',
+      facts: ['ages 2 to 8', 'no ads', 'offline', 'several kids'],
+      screenshots: [
+        { src: url('/images/screens/putzpfote-en-1.webp'), alt: 'A corgi brushes teeth on the screen, a small clock showing 1:12 at the top right and the pause button below' },
+        { src: url('/images/screens/putzpfote-en-2.webp'), alt: 'Choice before brushing: a paw circle in the middle, at the top a choice of clock, paw circle, hourglass and Pino, the next button below' },
+        { src: url('/images/screens/putzpfote-en-3.webp'), alt: 'The corgi cheers in a blue cap, with the message that the child has brushed ten times' },
+        { src: url('/images/screens/putzpfote-en-4.webp'), alt: 'Wardrobe with the corgi and tiles for earned costumes, the next two shown as outlines' },
+        { src: url('/images/screens/putzpfote-en-5.webp'), alt: 'The corgi points at a speech bubble with the tip of the day and two pictures, the start button below' },
+        { src: url('/images/screens/putzpfote-en-6.webp'), alt: 'Parent area with the list of the children Mia and Ben, each with their own sign and brushing time' },
+        { src: url('/images/screens/putzpfote-en-7.webp'), alt: 'Mia\'s progress for the last 14 days with dots for morning and evening and the next costume' },
+      ],
+      theme: 'putzpfote',
+      newUntil: '2027-02-01',
+      ogImage: url('/images/og-putzpfote-en.jpg'),
+    },
     {
       slug: 'kfz-kennzeichen-finder',
       name: 'License Plate Finder',

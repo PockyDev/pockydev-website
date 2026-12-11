@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild on 1 Feb, the day the "New" badge of Putzpfote ends (newUntil in src/data/apps.ts); it runs every year, which is harmless
+  schedule:
+    - cron: '5 0 1 2 *'
 
 permissions:
   contents: read

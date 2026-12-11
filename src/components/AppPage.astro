@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import VideoPlayer from './VideoPlayer.astro';
+import Screenshots from './Screenshots.astro';
 import '../styles/phonea.css';
 import youngSerif from '../assets/fonts/young-serif.woff2?url';
 import onest from '../assets/fonts/onest.woff2?url';
@@ -39,11 +40,7 @@ const jsonLd = {
       <slot name="hero" />
     </div>
   </section>
-  <section class="container">
-    <ul class="shots">
-      {app.screenshots.map((s) => <li><img src={s.src} alt={s.alt} width="540" height="960" loading="lazy" /></li>)}
-    </ul>
-  </section>
+  <Screenshots shots={app.screenshots} />
   {app.video && (
     <section class="container">
       <h2>{app.video.heading}</h2>
@@ -74,8 +71,4 @@ const jsonLd = {
   .intro > :global(.bubbles) { flex: 0 1 auto; }
   h1 { margin-bottom: 0.2em; }
   .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 14px; }
-  .shots { display: flex; gap: 16px; overflow-x: auto; margin: 0; padding: 16px 0 8px; list-style: none; scroll-snap-type: x mandatory; }
-  /* Up to 220px wide; more screenshots share the row down to 160px, then the row scrolls */
-  .shots li { flex: 0 1 220px; min-width: 160px; margin: 0; scroll-snap-align: start; }
-  .shots img { display: block; width: 100%; border-radius: 20px; border: 1px solid var(--border); }
 </style>

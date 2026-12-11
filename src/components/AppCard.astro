@@ -1,5 +1,5 @@
 ---
-import { type App, playStoreUrl } from '../data/apps';
+import { type App, isNew, playStoreUrl } from '../data/apps';
 import { type Lang, route, ui } from '../data/i18n';
 interface Props { app: App; lang: Lang }
 const { app, lang } = Astro.props;
@@ -10,6 +10,7 @@ const page = route(`app:${app.slug}`, lang);
   <div class="card-head">
     <img src={app.icon} alt="" width="72" height="72" loading="lazy" />
     <div>
+      {isNew(app) && <span class="badge">{t.newBadge}</span>}
       <h3><a href={page}>{app.name}</a></h3>
       <p class="tagline">{app.tagline}</p>
     </div>
@@ -23,10 +24,19 @@ const page = route(`app:${app.slug}`, lang);
 </article>
 
 <style>
+  .theme-putzpfote { border-top: 4px solid #e8a54b; }
+  .theme-putzpfote .chips li { background: #fbe0b8; color: #5a3a0a; }
+  .badge {
+    display: inline-block; margin-bottom: 4px;
+    font-size: 0.85rem; font-weight: 600; line-height: 1.4;
+    padding: 0.2em 0.8em; border-radius: 999px;
+    background: #fbe0b8; color: #5a3a0a;
+  }
   /* Apps with their own look get a hint of it on the card: their accent colour on top */
   .theme-phonea { border-top: 4px solid #094a74; }
   .theme-phonea .chips li { background: color-mix(in srgb, #88baea 30%, transparent); }
   @media (prefers-color-scheme: dark) {
+    .badge, .theme-putzpfote .chips li { background: #4d3a1e; color: #ffddb0; }
     .theme-phonea { border-top-color: #88baea; }
   }
 </style>
