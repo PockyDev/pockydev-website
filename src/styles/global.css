@@ -81,7 +81,7 @@ h3 { font-size: 1.15rem; margin: 1.6em 0 0.4em; }
   padding: 0.75em 1em; border-radius: 8px; font-size: 0.95rem;
 }
 
-/* App cards on the home page (AppCard, ComingSoonCard) */
+/* App cards on the home page (AppCard) */
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 24px; display: flex; flex-direction: column; gap: 14px;

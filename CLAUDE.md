@@ -1,6 +1,6 @@
 # PockyDev website
 
-Static website for PockyDev (Tim's Android apps Kfz Kennzeichen Finder and Phonea, and the announced Putzpfote). Astro 7 (Node >= 22.23.4), plain CSS, deployed to GitHub Pages at https://pockydev.de by `.github/workflows/deploy.yml` on push to `main`. Communicate with Tim in German; code, commits and docs stay in English.
+Static website for PockyDev (Tim's Android apps Kfz Kennzeichen Finder, Phonea and Putzpfote / BrushPaw). Astro 7 (Node >= 22.23.4), plain CSS, deployed to GitHub Pages at https://pockydev.de by `.github/workflows/deploy.yml` on push to `main`. Communicate with Tim in German; code, commits and docs stay in English.
 
 ## Build
 - `npm ci && npm run build` (output in `dist/`), `npm run dev` for local preview
@@ -14,6 +14,7 @@ Static website for PockyDev (Tim's Android apps Kfz Kennzeichen Finder and Phone
 - An app can have its own look on its pages (`theme` in `src/data/apps.ts`, styles in `src/styles/<theme>.css`, scoped to `.theme-<theme>`); header, footer and the home page stay PockyDev. Phonea uses its app colours and the self-hosted fonts in `src/assets/fonts/` (OFL).
 - Placeholders and shared values (owner, address, e-mail, profile links) live in `src/data/site.ts`; app data in `src/data/apps.ts`.
 - App facts (feature lists, numbers, versions) come from the apps' Play Store texts; keep them in sync when an app's listing changes.
-- Announced apps that aren't on Google Play yet (Putzpfote / BrushPaw) live in `src/data/teasers.ts`: a tile on the home page and a landing page, without store link or JSON-LD. Their privacy pages may go online during the teaser phase (the Play Console needs the URL before release); the landing page links them. Their facts come from the app repository's `.context/roadmap.md`, wording checked by legal (no "free", no health claims, no hint of a purchase). On release the app moves to `apps.ts` in one PR, and the teaser goes.
+- Apps announced before their release: the teaser set-up (tile, landing page without store link or JSON-LD, wording checked by legal) was removed when Putzpfote launched, see the git history (PR "Launch Putzpfote on the website") if it is needed again. Privacy pages may go online before release (the Play Console needs the URL).
+- Putzpfote's page keeps its own layout (`PutzpfotePage`, theme `putzpfote`) but its data lives in `apps.ts` like the others. No "free"/"kostenlos" for it (a one-time purchase is planned), no `offers` price in its JSON-LD, a "New" badge only until `newUntil` (`deploy.yml` rebuilds on that day).
 - Putzpfote's privacy policy is one Markdown master per language in `src/content/legal/putzpfote/` (`privacy.de.md`, `privacy.en.md`); the pages only render it and the app ships byte-identical copies as `res/raw` files, so change the text there and in the app together (name, address and e-mail are literal text in the masters, not taken from `site.ts`: a change there means editing both masters and shipping an app update) (the app repo's `tools/check_legal_sync.py` compares them). It describes only what the released app does: no purchase text before the purchase is built.
 - When an app adds or removes an SDK or data flow, update its privacy pages `src/pages/apps/<slug>/privacy/` and `src/pages/en/apps/<slug>/privacy/`.

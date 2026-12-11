@@ -2,7 +2,6 @@
 import { url } from '../data/url';
 import Base from '../layouts/Base.astro';
 import AppCard from './AppCard.astro';
-import ComingSoonCard from './ComingSoonCard.astro';
 import { getApps } from '../data/apps';
 import type { Lang } from '../data/i18n';
 interface Props { lang: Lang }
@@ -18,7 +17,7 @@ const text = {
     items: [
       ['Einfach', 'Eine App, eine Aufgabe. Öffnen, tippen, fertig – ohne Anmeldung und ohne Umwege.'],
       ['Offline', 'Die wichtigsten Funktionen laufen ohne Internet, im Funkloch genauso wie im Keller.'],
-      ['Fair', 'Kostenlos, sparsam mit Daten und gepflegt. Feedback lese ich selbst.'],
+      ['Fair', 'Ohne Abo, sparsam mit Daten und gepflegt. Feedback lese ich selbst.'],
     ],
   },
   en: {
@@ -31,7 +30,7 @@ const text = {
     items: [
       ['Simple', 'One app, one job. Open, type, done – no sign-up, no detours.'],
       ['Offline', 'The core features work without internet, in a dead zone just as well as in the basement.'],
-      ['Fair', 'Free, sparing with data and well maintained. I read all feedback myself.'],
+      ['Fair', 'No subscriptions, sparing with data and well maintained. I read all feedback myself.'],
     ],
   },
 }[lang];
@@ -53,7 +52,6 @@ const text = {
     <div class="grid">
       {getApps(lang).map((app) => <AppCard app={app} lang={lang} />)}
     </div>
-    <ComingSoonCard lang={lang} />
   </section>
 
   <section class="container values">

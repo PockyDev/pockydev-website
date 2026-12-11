@@ -1,21 +1,34 @@
 ---
-// Landing page of Putzpfote / BrushPaw before its release ("coming soon").
-// Wording checked with legal (2026-11-20): no "free", no health claims, privacy claims only
-// about the app, nothing said by Pino to the child, no features that aren't built yet.
-// No JSON-LD until the app is on Google Play (it would announce an offer and a price).
+// App page of Putzpfote / BrushPaw.
+// Wording checked with legal (2026-11-20, 2026-12-11): no "free" or "kostenlos" (a one-time purchase
+// is planned), no health claims, privacy claims only about the app, nothing said by Pino to the
+// child, no features that aren't built yet. The JSON-LD has no `offers` on purpose, so it states
+// no price.
 import Base from '../layouts/Base.astro';
 import PinoBrushing from './PinoBrushing.astro';
 import '../styles/putzpfote.css';
 import { url } from '../data/url';
-import { getTeaser } from '../data/teasers';
+import Screenshots from './Screenshots.astro';
+import { getApp, isNew, playStoreUrl } from '../data/apps';
 import { type Lang, route, ui } from '../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const app = getTeaser('putzpfote', lang);
+const app = getApp('putzpfote', lang);
+const t = ui[lang];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: app.name,
+  operatingSystem: 'Android',
+  applicationCategory: 'EducationalApplication',
+  author: { '@type': 'Organization', name: 'PockyDev', url: Astro.site?.toString() },
+  inLanguage: lang,
+  downloadUrl: playStoreUrl(app, lang),
+};
 const text = {
   de: {
     title: 'Putzpfote – Zahnputz-Timer',
-    description: 'Putzpfote ist ein Zahnputz-Timer für Kinder von 2 bis 8 Jahren: Der Corgi Pino putzt mit, Eltern stellen alles ein. Ohne Werbung, offline. Bald für Android.',
+    description: 'Putzpfote ist ein Zahnputz-Timer für Kinder von 2 bis 8 Jahren: Der Corgi Pino putzt mit, Eltern stellen alles ein. Ohne Werbung, offline. Für Android.',
     intro: 'Kleine Kinder können noch keine Uhr lesen, und zwei Minuten fühlen sich für sie lang an. In Putzpfote putzt der Corgi Pino einfach mit, und dein Kind sieht auch ohne Zahlen, wie lange es noch dauert. Wie lange geputzt wird und was dein Kind auswählen darf, legst du im Elternbereich fest.',
     featuresHeading: 'Was Putzpfote kann',
     features: [
@@ -38,11 +51,10 @@ const text = {
       'Die App zeigt keine Werbung und kommt ohne Tracking, Analyse- oder Absturz-Tools aus. Sie braucht kein Konto und funktioniert ohne Internet. Die Namen und Einstellungen deiner Kinder sendet sie weder an mich noch an andere.',
       'Putzpfote hilft bei der täglichen Putzroutine und ersetzt keine zahnärztliche Beratung.',
     ],
-    note: 'Putzpfote ist noch in Entwicklung. Funktionen und Aussehen können sich bis zum Start noch ändern. Die Bilder zeigen den Stand vom November 2026.',
   },
   en: {
     title: 'BrushPaw – Toothbrush Timer',
-    description: 'BrushPaw is a toothbrush timer for kids aged 2 to 8: Pino the corgi brushes along, parents set everything up. No ads, offline. Coming soon to Android.',
+    description: 'BrushPaw is a toothbrush timer for kids aged 2 to 8: Pino the corgi brushes along, parents set everything up. No ads, offline. For Android.',
     intro: "Little children can't read a clock yet, and two minutes can feel like a long time. In BrushPaw, Pino the corgi simply brushes along, so your child can see how much time is left without reading numbers. You decide in the parent area how long brushing takes and what your child can choose.",
     featuresHeading: 'What BrushPaw does',
     features: [
@@ -65,24 +77,27 @@ const text = {
       "The app shows no ads and has no tracking, analytics or crash reporting tools. It needs no account and works without internet. It doesn't send your children's names and settings to me or anyone else.",
       "BrushPaw helps with the daily brushing routine and doesn't replace advice from a dentist.",
     ],
-    note: 'BrushPaw is still in development. Features and design may change before launch. The pictures show the state of November 2026.',
   },
 }[lang];
 ---
-<Base title={text.title} lang={lang} routeKey="app:putzpfote" description={text.description}>
+<Base title={text.title} lang={lang} routeKey="app:putzpfote" description={text.description} ogImage={app.ogImage}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <div class="theme-putzpfote">
     <section class="hero">
       <div class="container intro">
         <div>
           <img class="app-icon" src={app.icon} alt="" width="112" height="112" />
-          <span class="badge">{app.badge}</span>
+          {isNew(app) && <span class="badge">{t.newBadge}</span>}
           <h1>{app.name}</h1>
           <p class="lead">{app.tagline}</p>
           <p class="text">{text.intro}</p>
+          <p class="store"><a class="btn" href={playStoreUrl(app, lang, 'app_page')}>{t.getOnPlayLong}</a></p>
         </div>
         <PinoBrushing lang={lang} />
       </div>
     </section>
+
+    <Screenshots shots={app.screenshots} />
 
     <section class="container">
       <h2>{text.featuresHeading}</h2>
@@ -111,7 +126,6 @@ const text = {
         <h2>{text.trustHeading}</h2>
         {text.trust.map((p) => <p>{p}</p>)}
         <p>{ui[lang].appPrivacyText(app.shortName)} <a href={route('privacy:putzpfote', lang)}>{ui[lang].appPrivacyLink}</a>.</p>
-        <p class="note">{text.note}</p>
       </div>
     </section>
   </div>
@@ -124,6 +138,7 @@ const text = {
   h1 { margin: 12px 0 0.15em; }
   .lead { font-size: 1.25rem; font-weight: 600; color: var(--muted); margin: 0 0 12px; }
   .text { margin: 0; max-width: 560px; }
+  .store { margin: 20px 0 0; }
   .app-icon { border-radius: 26px; box-shadow: 0 10px 30px rgb(30 27 75 / 0.18); margin-bottom: 16px; }
   .badge {
     display: inline-block;
