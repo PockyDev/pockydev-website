@@ -1,6 +1,6 @@
 # Datenschutzerklärung Putzpfote
 
-Stand: Dezember 2026
+Stand: Januar 2027
 
 ## Kurz gesagt
 
@@ -19,6 +19,7 @@ Putzpfote ist für Kinder von 2 bis 8 Jahren gemacht. Eingerichtet wird sie von 
 Die App speichert auf deinem Gerät:
 
 - den Namen eines Kindes (freiwillig), sein Zeichen (Bild und Farbe), seine Putzzeit und die erlaubten Anzeigen,
+- die Erinnerungen eines Kindes: ob sie morgens und abends an sind und zu welcher Uhrzeit,
 - den Stand der Tipps des Tages,
 - den Putz-Fortschritt: morgens und abends pro Tag für die 14-Tage-Ansicht, die Gesamtzahl und die verdienten Kostüme,
 - App-Einstellungen, die Art der Eltern-Schranke und, falls du eine PIN festlegst, die PIN nur als Prüfwert (Hash mit Salt), nicht im Klartext.
@@ -31,7 +32,13 @@ Putzpfote wird nicht in der Google-Cloud gesichert. Beim direkten Wechsel auf ei
 
 ## Berechtigungen
 
-Die App fordert nur die Berechtigung „Vibration“ an (Signal am Ende des Putzens).
+Die App fordert diese Berechtigungen an:
+
+- „Vibrationsalarm steuern“: für das Signal am Ende des Putzens.
+- „Benachrichtigungen anzeigen“: für die Putz-Erinnerung, die du im Elternbereich pro Kind einschalten kannst. Ab Android 13 fragt die App danach erst, wenn du zum ersten Mal eine Erinnerung einschaltest; bei älteren Versionen erlaubt Android sie ohne Nachfrage. Ausschalten kannst du Benachrichtigungen jederzeit in den Android-Einstellungen. Die Benachrichtigung enthält nie den Namen eines Kindes.
+- „Beim Start ausführen“: damit eingeschaltete Erinnerungen nach einem Neustart des Geräts wieder gestellt werden.
+
+Die Erinnerungen stellt die App nur auf deinem Gerät; dabei werden keine Daten übertragen.
 
 ## Feedback per E-Mail
 
@@ -44,6 +51,8 @@ Im Elternbereich gibt es Links, zum Beispiel zu den Quellen der Tipps des Tages 
 ## Download über Google Play
 
 Beim Download und bei Updates verarbeitet Google Play Daten nach eigenen Regeln. Darauf habe ich keinen Einfluss. Absturz- und Nutzungsstatistiken von Google Play sehe ich nur zusammengefasst, wenn du in Android der Weitergabe von Diagnosedaten zugestimmt hast.
+
+Damit du neue Versionen nicht verpasst, fragt die App höchstens einmal am Tag über Google Play, ob es eine neue Version gibt. Google Play verarbeitet dabei nach eigenen Angaben Gerätedaten, die App-Version und die installierten App-Module. Namen, Einstellungen und Putz-Fortschritt deiner Kinder gehören nicht dazu, und ich bekomme von der Abfrage nichts zu sehen. Du kannst sie im Elternbereich unter „App-Einstellungen“ ausschalten.
 
 ## Deine Rechte
 
