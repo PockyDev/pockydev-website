@@ -1,6 +1,6 @@
 # Privacy policy BrushPaw
 
-Last updated: December 2026. The German version is legally binding.
+Last updated: January 2027. The German version is legally binding.
 
 ## In short
 
@@ -19,6 +19,7 @@ BrushPaw is made for children aged 2 to 8. Parents set it up in the parent area,
 The app stores on your device:
 
 - a child's name (optional), their sign (picture and colour), their brushing time and the allowed displays,
+- a child's reminders: whether they are on in the morning and in the evening, and at what time,
 - the state of the daily tips,
 - brushing progress: morning and evening per day for the 14-day view, the total and the earned costumes,
 - app settings, the type of parent gate and, if you set a PIN, the PIN only as a check value (salted hash), never in plain text.
@@ -31,7 +32,13 @@ BrushPaw is not backed up to the Google cloud. When you switch directly to a new
 
 ## Permissions
 
-The app only requests the “Vibration” permission (signal at the end of brushing).
+The app requests these permissions:
+
+- “control vibration”: for the signal at the end of brushing.
+- “show notifications”: for the brushing reminder you can switch on per child in the parent area. On Android 13 or newer the app only asks for it the first time you switch a reminder on; on older versions Android allows it without asking. You can switch notifications off at any time in Android's settings. The notification never contains a child's name.
+- “run at startup”: so that reminders you switched on are set again after the device restarts.
+
+The app sets the reminders only on your device; no data is transferred.
 
 ## Feedback by e-mail
 
@@ -44,6 +51,8 @@ The parent area has links, for example to the sources of the daily tips and to r
 ## Download via Google Play
 
 When you download or update the app, Google Play processes data under its own rules. I have no influence on that. I only see crash and usage statistics from Google Play in summarised form, and only if you agreed to share diagnostic data in Android.
+
+So that you don't miss new versions, the app asks Google Play at most once a day whether there is one. According to Google, Google Play processes device data, the app version and the installed app modules for this. Your children's names, settings and brushing progress are not included, and I don't get to see anything from the check. You can switch it off in the parent area under "App settings".
 
 ## Your rights
 
